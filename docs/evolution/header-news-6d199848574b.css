@@ -1,0 +1,32 @@
+html body[data-page="index"] .pro-intro {
+  padding-block-start: calc(var(--top, 8px) + clamp(7px, .85vw, 12px)) !important;
+}
+
+body:is([data-section="open-source"], [data-section="technical-reports"]) .newsroom-intro h1 {
+  line-height: 1.2;
+}
+
+body:is([data-section="open-source"], [data-section="technical-reports"]) .newsroom-filters {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+body:is([data-section="open-source"], [data-section="technical-reports"]) .newsroom-filters button {
+  flex: 0 0 auto;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  html body .pro-header .pro-nav { gap: 6px; }
+  html body .pro-header .pro-actions { gap: 0; }
+
+  body:is([data-section="open-source"], [data-section="technical-reports"]) .newsroom-filters {
+    gap: 6px;
+  }
+
+  html body:is([data-section="open-source"], [data-section="technical-reports"]) .newsroom-filters button {
+    padding-inline: 8px !important;
+  }
+}

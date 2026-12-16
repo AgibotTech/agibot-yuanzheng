@@ -1,0 +1,57 @@
+#research .columns { display: block !important; }
+#research .panel { min-width: 0; min-height: 0; aspect-ratio: auto; }
+#research .panel { border-radius: var(--home-radius) !important; }
+#research .panel[data-system=s2] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: center;
+  background: #e8eae3 !important;
+}
+#research .panel[data-system=s2] .cover {
+  position: relative !important;
+  grid-area: 1 / 2;
+  height: clamp(240px, 27vw, 390px) !important;
+  object-position: center 43%;
+}
+#research .panel[data-system=s2] .shade { display: none !important; }
+#research .panel[data-system=s2] .panel-content {
+  grid-area: 1 / 1;
+  position: static !important;
+  padding: clamp(20px, 3vw, 44px) !important;
+}
+#research .panel[data-system=s2] .model {
+  margin: 0;
+  color: #162b24 !important;
+  font-size: clamp(36px, 4vw, 62px) !important;
+  line-height: 1.08 !important;
+}
+#research .autonomy-summary {
+  margin: 14px 0 0;
+  max-width: 24em;
+  color: #46554c;
+  font-size: clamp(14px, 1.16vw, 17px);
+}
+#research .autonomy-support { padding-top: var(--home-gutter); }
+#research .support-links { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: var(--home-gutter); }
+#research .support-links .panel { aspect-ratio: 2.2; }
+#research .support-links .shade {
+  background: linear-gradient(0deg, rgba(9,18,16,.8), rgba(9,18,16,.36) 29%, transparent 68%) !important;
+}
+#research .support-links .panel-content { padding: clamp(12px,1.4vw,22px) !important; }
+#research .support-links .model {
+  margin: 0; font-size: clamp(16px,1.45vw,22px) !important; line-height: 1.2 !important;
+}
+@media (max-width: 720px) {
+  #research .panel[data-system=s2] { grid-template-columns: 1fr; }
+  #research .panel[data-system=s2] .cover {
+    grid-area: 1 / 1;
+    height: clamp(160px, 46vw, 250px) !important;
+  }
+  #research .panel[data-system=s2] .panel-content { grid-area: 2 / 1; padding: 16px 18px 18px !important; }
+  #research .panel[data-system=s2] .model { font-size: clamp(28px, 7vw, 36px) !important; }
+  #research .autonomy-summary { margin-top: 7px; }
+  #research .support-links [data-system=s1] .cover { object-position: center 25%; }
+  #research .support-links [data-system=tele] .cover { object-position: center 18%; }
+  #research .support-links { grid-template-columns: 1fr; gap: 8px; }
+  #research .support-links .panel { aspect-ratio: auto; height: clamp(108px,30vw,155px); }
+}

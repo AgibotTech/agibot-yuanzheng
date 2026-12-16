@@ -1,0 +1,52 @@
+/* The header holds its position while the next document comes into view. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .pro-header { view-transition-name: site-header; }
+  ::view-transition-old(root) { animation: research-page-out 160ms ease-out both; }
+  ::view-transition-new(root) { animation: research-page-in 240ms cubic-bezier(.2,.7,.25,1) both; }
+  ::view-transition-group(site-header) { animation-duration: 200ms; }
+  ::view-transition-old(site-header) { animation: none; opacity: 0; }
+  ::view-transition-new(site-header) { animation: none; }
+}
+@keyframes research-page-out { to { opacity: 0; } }
+@keyframes research-page-in {
+  from { opacity: 0; transform: translateX(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+#research-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 8px 24px;
+  width: 100%; max-width: none;
+  margin: 0; padding: 0; text-align: start;
+}
+#research-intro #research-title {
+  grid-column: 1;
+  margin: 0 !important; font-size: clamp(28px, 3vw, 43px) !important;
+  line-height: 1.15 !important; letter-spacing: -.025em !important;
+}
+#research-intro .research-summary {
+  grid-area: 2 / 1 / 3 / -1;
+  margin: 0 !important; max-width: none !important;
+  font: inherit; font-size: clamp(14px, 1.12vw, 16px) !important;
+  line-height: 1.5 !important; color: var(--graphite);
+  text-align: start; text-wrap: pretty;
+}
+#research-intro .research-project-links {
+  grid-area: 1 / 2;
+  display: flex; flex-wrap: wrap; gap: 4px 16px; align-items: baseline;
+}
+.research-project-links a {
+  font-size: 14px; color: var(--ink); line-height: 1.65;
+  text-decoration: underline; text-underline-offset: .22em; text-decoration-color: var(--rule-strong);
+}
+.research-project-links a:is(:hover,:focus-visible) { text-decoration-color: currentColor; }
+@media (max-width: 860px) {
+  #research-intro { grid-template-columns: 1fr; gap: 6px; }
+  #research-intro .research-project-links { grid-area: auto; gap: 2px 14px; }
+}
+
+#research-intro { max-width: 960px; margin-inline: auto; }
+#benchmark .hero-demos { max-width: 960px; padding-inline: 0; }

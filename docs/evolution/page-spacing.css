@@ -1,0 +1,38 @@
+/* First-screen spacing, shared by the homepage, research and resource pages. */
+:root {
+  --top: clamp(6px, .7vw, 10px);
+  --nav-height: 48px;
+  --gap-media: clamp(16px, 1.5vw, 22px);
+}
+
+html body[data-page=index] .pro-intro {
+  padding-block: var(--top) clamp(10px, 1vw, 14px) !important;
+}
+
+html body .news-article {
+  padding-top: var(--top) !important;
+}
+
+html body .news-article > header {
+  margin: 4px auto 12px !important;
+}
+
+.pro-header-inner { height: var(--nav-height); }
+.pro-nav a { line-height: var(--nav-height); }
+
+@media (min-width: 861px) {
+  .page-wayfinding { top: var(--nav-height) !important; }
+}
+
+@media (max-width: 860px) {
+  .pro-header-inner {
+    height: auto;
+    padding-block: 4px 0;
+    row-gap: 2px;
+  }
+
+  .pro-header .language { top: 3px; }
+  .pro-header .pro-brand { min-height: 28px; }
+  .pro-header .pro-nav { flex-wrap: nowrap; gap: clamp(8px, 2.5vw, 18px); }
+  .pro-header .pro-nav a { line-height: 28px; }
+}

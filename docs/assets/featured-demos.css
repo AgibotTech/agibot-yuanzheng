@@ -1,0 +1,77 @@
+/* Keep the complete action in frame, including the robot's feet and the obstacle. */
+html body[data-page=s0] .poise-hero .featured-demo,
+html body[data-page=s2] .life-cover .featured-demo {
+  width: 100%;
+  max-width: 960px;
+  margin: var(--gap-media, 32px) auto 0;
+}
+
+.featured-demo .demo-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 0 0 10px;
+  color: var(--ink);
+  text-align: start;
+}
+
+.demo-heading > span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.demo-heading strong {
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.demo-heading small,
+.featured-demo .demo-heading button {
+  color: var(--graphite);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.featured-demo .demo-heading button {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html body[data-page=s0] .poise-hero .featured-demo .hero-frame {
+  margin: 0 !important;
+  aspect-ratio: 16 / 9 !important;
+}
+
+.featured-demo .hero-frame .case-player {
+  object-fit: contain;
+  filter: none;
+}
+
+html body[data-page=s2] .life-cover .featured-demo .cover-film-button img {
+  aspect-ratio: 16 / 9;
+}
+
+/* Project results need a second line for the evaluation setting. */
+body[data-page=s2] .prow-metrics {
+  display: grid;
+  gap: 12px;
+}
+
+body[data-page=s2] .prow-metrics li {
+  display: grid;
+  gap: 2px;
+  padding: 0 0 0 10px;
+  border: 0;
+  border-inline-start: 2px solid var(--rule);
+  border-radius: 0;
+  background: none;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+body[data-page=s2] .prow-metrics b {
+  font-size: 16px;
+}

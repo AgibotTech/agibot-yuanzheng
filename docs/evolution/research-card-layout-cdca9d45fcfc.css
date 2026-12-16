@@ -1,0 +1,118 @@
+/* The poster and video share the media cell. Copy always gets its own cell. */
+#research .panel[data-system] {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  aspect-ratio: auto !important;
+  min-height: 0 !important;
+  height: 100%;
+  align-items: stretch;
+  background: transparent !important;
+}
+
+#research .panel[data-system] > :is(.cover, .card-video) {
+  grid-area: 1 / 1;
+  position: relative !important;
+  inset: auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0;
+  aspect-ratio: 16 / 9 !important;
+  object-fit: cover !important;
+  transform: none !important;
+  z-index: 0;
+}
+#research .panel[data-system] > .shade,
+#research .wide-shade { display: none !important; }
+
+#research .panel[data-system] > .panel-content {
+  grid-area: 2 / 1;
+  position: static !important;
+  inset: auto !important;
+  width: auto !important;
+  min-width: 0;
+  padding: 12px 0 8px !important;
+  align-self: start;
+  overflow-wrap: anywhere;
+}
+#research .panel[data-system] .model,
+#research .panel[data-system] .autonomy-summary { color: var(--ink) !important; }
+#research .support-links { grid-auto-rows: auto; }
+#research .support-links .preview-card { height: auto; }
+
+/* Blend the media edge in its own grid cell, above both poster and video. */
+#research .preview-card > .panel[data-system=s2] {
+  --autonomy-tone: #14231e;
+  --autonomy-blend: to top;
+  background: var(--autonomy-tone) !important;
+}
+#research .preview-card > .panel[data-system=s2]::after {
+  content: "";
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  align-self: stretch;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(var(--autonomy-blend), var(--autonomy-tone), rgba(20,35,30,.82) 7%, rgba(20,35,30,.23) 22%, transparent 36%);
+}
+#research .preview-card > .panel[data-system=s2] .model { color: #fff !important; }
+#research .preview-card > .panel[data-system=s2] .autonomy-summary { color: #e0e8e2 !important; }
+#research .preview-card > .panel[data-system=s2] > .panel-content {
+  padding: 8px 18px 20px !important;
+}
+
+@media (min-width: 721px) {
+  #research .preview-card > .panel[data-system=s2] {
+    --autonomy-blend: to right;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    grid-template-rows: auto;
+  }
+  #research .preview-card > .panel[data-system=s2] > .panel-content {
+    grid-area: 1 / 1;
+    align-self: center;
+    padding: clamp(20px, 3vw, 48px) !important;
+  }
+  #research .preview-card > .panel[data-system=s2] > :is(.cover, .card-video),
+  #research .preview-card > .panel[data-system=s2]::after {
+    grid-area: 1 / 2;
+  }
+}
+
+/* The expanded preview and the animated entry keep a separate caption row. */
+#research .wide-frame .wide-link,
+.page-entry-overlay:not([hidden]) {
+  display: grid;
+  grid-template: minmax(0, 1fr) auto / minmax(0, 1fr);
+}
+#research .wide-frame :is(.wide-poster, .wide-video),
+.page-entry-overlay > :is(img, video) {
+  position: relative !important;
+  grid-area: 1 / 1;
+  inset: auto !important;
+  min-width: 0;
+  min-height: 0;
+  height: 100% !important;
+  width: 100% !important;
+}
+#research .wide-frame .wide-caption,
+.page-entry-overlay > .page-entry-copy {
+  grid-area: 2 / 1;
+  position: static !important;
+  width: auto !important;
+  max-width: none;
+  padding: 10px 16px !important;
+  color: var(--ink) !important;
+  background: var(--paper);
+  text-shadow: none;
+}
+#research .wide-caption .wide-title,
+.page-entry-overlay .page-entry-title,
+.page-entry-overlay .page-entry-description { color: var(--ink) !important; }
+#research .wide-frame .preview-note {
+  grid-area: 3 / 1;
+  position: static;
+  background: var(--paper);
+  color: var(--graphite);
+}
+#research .preview-note:empty { display: none; }

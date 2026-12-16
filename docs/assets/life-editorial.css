@@ -1,0 +1,91 @@
+/* LIFE visual refinement: quiet typography and scene-led research storytelling. */
+:root{--bg:#fff;--fg:#202020;--muted:#727272;--accent:#df792c;--line:#e8e6e2}
+body{font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif;color:#202020}
+::selection{background:#f8dcc4;color:#202020}
+.site-header{border:0;background:#ffffffef;padding-block:24px}
+.team-name{font-size:18px!important;font-weight:500!important;letter-spacing:-.03em!important;color:#262626!important}
+.site-header .resource-nav{background:#f3f2f0;border-radius:30px;padding:3px 12px;gap:18px}
+.site-header .resource-entry{color:#555;font-size:12px}
+.site-header .resource-entry svg{display:none}
+.site-header .resource-entry:hover{color:#b95b19}
+.site-header .language button[aria-pressed=true]{color:#202020}
+body[data-page=s2] .life-cover{padding:32px 5vw 64px;background:#fff}
+body[data-page=s2] .life-cover .hero-stage{display:flex;flex-direction:column;gap:0;padding:0;min-height:0;background:none;border:0;border-radius:0;overflow:visible}
+body[data-page=s2] .life-cover .film-top{position:static;order:0;display:flex;justify-content:center;gap:10px;width:auto;margin:12px auto 28px;padding:8px 16px;background:#fff6ed;border:1px solid #f0dfcf;border-radius:30px;color:#9a5623;font-size:10px;letter-spacing:.08em}
+body[data-page=s2] .life-cover .film-copy{order:1;text-align:center;width:100%;max-width:900px;margin:0 auto 38px}
+body[data-page=s2] .life-cover .film-copy h1{font-family:Arial,sans-serif;font-size:clamp(56px,7.2vw,108px);font-weight:400;color:#252525;letter-spacing:-.065em;line-height:1.04;margin:0 0 22px}
+body[data-page=s2] .life-cover .film-copy>p{max-width:580px;margin:0 auto;color:#777;line-height:1.8;font-size:16px}
+.cover-topics{justify-content:center;gap:22px;margin:20px 0}
+.cover-topics span{background:none;border:0;padding:0;color:#8a8a8a;font-size:11px}
+.cover-topics span+span:before{content:"/";margin-right:22px;color:#ccc}
+body[data-page=s2] .research-hero-links{justify-content:center;gap:12px;margin-top:25px}
+body[data-page=s2] .research-hero-links a{padding:12px 22px;border:1px solid #e2dfda;border-radius:30px;font-size:12px;color:#383838;background:#fff;transition:background .2s,transform .2s}
+body[data-page=s2] .research-hero-links a:first-child{background:#252525;color:#fff;border-color:#252525}
+body[data-page=s2] .research-hero-links a:hover{transform:translateY(-2px);background:#e88942;color:#fff;border-color:#e88942}
+.cover-scene{order:2;width:100%;max-width:1120px}
+.cover-film-button{border:0;border-radius:22px;background:#eee;box-shadow:none;overflow:hidden}
+.cover-film-button img{aspect-ratio:16/9;object-fit:cover;transition:transform .7s}
+.cover-film-button:hover img{transform:scale(1.025)}
+.cover-play{color:#222;border:0;background:#fffffff2;box-shadow:0 2px 25px #0002;width:66px;height:66px;font-size:18px}
+.cover-scene figcaption{color:#929292;font-size:11px;margin-top:17px}
+.cover-scene figcaption button{color:#555}
+body[data-page=s2] .life-cover .film-bottom{position:static;order:3;width:100%;max-width:1120px;margin:28px auto 0;color:#999;font-size:9px}
+body[data-page=s2] .film-bottom a,body[data-page=s2] .film-bottom .mono{color:#999}
+.life-research{--ink:#272727;--muted:#737373;--line:#e8e6e2;--accent:#df792c}
+.life-research :is(h2,h3,h4,strong){color:#252525}
+.life-research :is(p,summary,figcaption){color:#777}
+.life-research .research-section{padding:100px 0;border-color:#eceae6}
+.life-research .research-section h2{font-weight:400;font-size:clamp(32px,3.8vw,52px);line-height:1.35;letter-spacing:-.04em;max-width:900px}
+.life-research .research-section>.lead{color:#444;font-size:21px;line-height:1.65}
+.life-research .research-section>p{max-width:880px;line-height:1.95}
+.life-research .section-label,.life-research .small-label{color:#a56b3e;font-size:10px;letter-spacing:.14em}
+.life-research .research-highlights{border-block:0;background:#f7f7f5;padding:72px max(24px,7.5vw)}
+.life-research .highlights-heading h2{font-weight:400;font-size:36px!important;color:#303030}
+.life-research .metrics-detail{color:#797979}
+.life-research .section-nav{background:#fffffff0;border-block:1px solid #eee;backdrop-filter:blur(16px)}
+.life-research .nav-inner a{color:#858585;font-size:11px;padding-block:20px}
+.life-research .nav-inner a.active,.life-research .nav-inner a:hover{color:#292929;border-color:#df792c}
+.life-research .journey a{padding-block:26px;border-color:#e8e6e2}
+.life-research .journey a:hover{background:#faf7f2}
+.life-research .journey-number,.life-research .step-no,.life-research .journey-arrow{color:#b77a47}
+.life-research .figure-button.paper-figure-button{border:0;border-radius:12px;background:#fff}
+.life-research .figure-zoom{border:1px solid #ddd;color:#555;background:#fffffff2;border-radius:20px}
+.life-research figcaption{font-size:11px;color:#888}
+.life-research .figure-source{color:#aaa}
+.life-research .demo-thumb{border:0;border-radius:16px;background:#f5f5f3}
+.life-research .demo-thumb img{transition:transform .6s}
+.life-research .demo-thumb:hover img{transform:scale(1.035)}
+.life-research .play-circle{color:#252525;background:#fffffff2;border:0;box-shadow:none}
+.life-research .duration{background:#2020209c;border-radius:20px}
+.life-research .demo-card>h4,.life-research .demo-meta h4{color:#333;font-size:16px;font-weight:400}
+.life-research .demo-card>p,.life-research .demo-meta p,.life-research .memory-demo-path,.life-research .duration-text{color:#888}
+.life-research .memory-example,.life-research #case-panel{background:#f7f7f4;border-color:#e8e6e2;border-radius:12px}
+.life-research .case-question,.life-research .evidence-path,.life-research .memory-example>p{color:#464646}
+.life-research .case-trace time,.life-research .case-tabs button[aria-selected=true]{color:#bd7035}
+.life-research .report-card{background:#f7f7f4;border:0;border-radius:20px;padding:40px}
+.life-research .report-card h3{font-family:Arial,sans-serif;font-weight:400;color:#292929;letter-spacing:-.025em}
+.life-research .report-link,.life-research .report-card .small-label{color:#a46230}
+.life-research .life-resource-grid article{border:0;border-radius:14px;background:#f7f7f4;padding:28px}
+.life-research .raw-play{border-color:#dedbd6;color:#444}
+.life-research .raw-seek{accent-color:#c8793c}
+.life-research .raw-clips video{border-radius:9px}
+.life-research .raw-clips figcaption strong,.life-research .raw-head{color:#555}
+.site-footer{background:#f7f7f5;border-color:#e8e6e2;padding-block:56px}
+.site-footer nav a,.site-footer .footer-brand>span{color:#777}
+@media(max-width:760px){
+.site-header{padding:20px 22px;gap:20px;flex-wrap:wrap}.site-header .team-name{font-size:15px!important}.site-header .resource-nav{gap:14px;padding:4px 12px}.site-header .site-actions{gap:16px}.site-header .resource-entry{font-size:10px}
+body[data-page=s2] .life-cover{padding:20px 20px 38px}body[data-page=s2] .life-cover .hero-stage{padding:0;gap:0}
+body[data-page=s2] .life-cover .film-top{font-size:8px;letter-spacing:.03em;margin:4px auto 24px;padding:8px 12px;flex-wrap:wrap}
+body[data-page=s2] .life-cover .film-copy h1{font-size:clamp(42px,10vw,64px);letter-spacing:-.065em}
+body[data-page=s2] .life-cover .film-copy>p{font-size:13px;max-width:350px}
+.cover-topics{margin:18px 0;gap:14px}.cover-topics span{font-size:10px}.cover-topics span+span:before{margin-right:14px}
+body[data-page=s2] .research-hero-links a{padding:11px 18px;font-size:11px}.cover-film-button{border-radius:14px}.cover-play{width:48px;height:48px;font-size:14px}
+.cover-scene figcaption{gap:10px;font-size:9px}.cover-scene figcaption button{font-size:9px}
+.life-research .research-section{padding:60px 0}.life-research .research-section h2{font-size:30px!important}.life-research .research-section>.lead{font-size:17px}.life-research .research-highlights{padding:44px 22px}.life-research .highlights-heading h2{font-size:28px!important}
+.life-research .nav-inner{gap:20px}.life-research .nav-inner a{font-size:10px;padding-block:16px}.life-research .report-card{padding:26px}.life-research .life-resource-grid article{padding:24px}
+}
+@media(prefers-reduced-motion:reduce){.cover-film-button img,.life-research .demo-thumb img,body[data-page=s2] .research-hero-links a{transition:none;transform:none}}
+/* Text navigation stays readable at every breakpoint. */
+.site-header .resource-entry{width:auto;height:auto;padding:8px 6px;display:flex}
+.site-header .resource-entry .resource-name{display:inline;font-size:12px;white-space:nowrap}
+@media(max-width:760px){.site-header .resource-entry .resource-name{font-size:10px}.site-header .site-actions{width:100%;justify-content:space-between}.site-header .resource-nav{flex-wrap:wrap}.site-header .brand-lockup img{width:108px}.site-header .team-signature{padding-left:12px}}

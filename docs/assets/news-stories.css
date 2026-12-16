@@ -1,0 +1,20 @@
+.news-hero:has(figcaption) {
+  background: transparent;
+  overflow: visible;
+}
+.news-hero:has(figcaption) img { border-radius: 14px; }
+.news-hero video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #111;
+  border-radius: 14px;
+}
+.news-hero figcaption {
+  color: var(--graphite);
+  font-size: 14px;
+  line-height: 1.6;
+  margin-top: 9px;
+}

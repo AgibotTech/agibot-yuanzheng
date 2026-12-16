@@ -1,0 +1,100 @@
+/* The document scrolls. An auto-height overflow container would trap the sticky rail. */
+html body[data-page=index] { overflow: visible !important; }
+#evolution {
+  --ev-accent: #295c4a;
+  --ev-rule: #c4c9bf;
+  --ev-top: 70px;
+  position: relative;
+  margin: var(--sec) 0 0;
+  padding-top: 24px;
+  border-top: 1px solid var(--ev-rule);
+  scroll-margin-top: var(--ev-top);
+  color: #202923;
+}
+#evolution *, #evolution *::after { box-sizing: border-box; }
+.ev-stage {
+  display: grid;
+  grid-template-columns: minmax(150px, 1fr) minmax(0, 2.7fr);
+  gap: clamp(28px, 5vw, 80px);
+}
+.ev-sidebar { align-self: start; }
+#evolution h2 { margin: 0 0 28px; font-size: var(--fs-h2); font-weight: 500; letter-spacing: -.02em; }
+.ev-rail { position: relative; display: grid; }
+.ev-rail::before, .ev-rail::after {
+  content: ''; position: absolute; left: 5px; top: 25px; bottom: 25px; width: 1px; background: var(--ev-rule);
+}
+.ev-rail::after { transform-origin: top; transform: scaleY(var(--ev-progress, 0)); background: var(--ev-accent); }
+.ev-rail .ev-tab {
+  position: relative; z-index: 1; display: flex; gap: 14px; align-items: center;
+  min-height: 50px; padding-left: 25px; color: #5a635a; text-decoration: none;
+}
+.ev-tab::before {
+  content: ''; position: absolute; left: 2px; width: 7px; height: 7px; border-radius: 50%; background: #879283;
+}
+.ev-tab[aria-current]::before { left: 0; width: 11px; height: 11px; background: var(--ev-accent); box-shadow: 0 0 0 3px var(--paper); }
+.ev-year, .ev-copy time { font: 500 13px/1.4 ui-monospace, Menlo, monospace; letter-spacing: .025em; }
+.ev-model { font-size: 17px; }
+.ev-tab[aria-current] { color: var(--ev-accent); font-weight: 600; }
+.ev-tab:hover .ev-model { text-decoration: underline; text-underline-offset: .2em; }
+.ev-panel { scroll-margin-top: var(--ev-top); margin: 0 0 clamp(34px, 5vw, 74px); }
+.ev-panel:last-child { margin-bottom: 0; }
+.ev-frame {
+  position: relative; display: block; width: 100%; aspect-ratio: 2.1; padding: 0; border: 0;
+  border-radius: 10px; overflow: hidden; background: #202822; cursor: pointer;
+}
+.ev-frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ev-copy {
+  display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 5px 16px; padding: 0 0 14px;
+}
+.ev-copy time { grid-column: 2; grid-row: 1; color: var(--ev-accent); }
+#evolution .ev-copy h3 { grid-column: 1; grid-row: 1; margin: 0; font-size: clamp(26px, 3vw, 46px); line-height: 1.12; font-weight: 500; letter-spacing: -.035em; }
+#evolution .ev-copy p { grid-column: 1 / -1; margin: 0; color: #465348; font-size: 15px; line-height: 1.5; }
+.ev-playmark {
+  position: absolute; bottom: 16px; right: 16px; display: grid; place-items: center;
+  width: 44px; height: 44px; background: #fffffff0; border-radius: 50%; color: #203628;
+}
+.ev-playmark::after { content: ''; border-block: 6px solid transparent; border-left: 10px solid currentColor; margin-left: 3px; }
+#evolution :focus-visible { outline: 2px solid #428b74; outline-offset: -2px; }
+@media (max-width: 700px) {
+  #evolution { --ev-top: 62px; display: block; padding-top: 0; }
+  .ev-sidebar { z-index: 4; padding: 10px 0 4px; background: var(--paper); }
+  #evolution h2 { margin: 0 0 7px; }
+  .ev-rail { grid-template-columns: repeat(4, 1fr); }
+  .ev-rail::before, .ev-rail::after { top: 4px; bottom: auto; left: 0; right: 25%; width: auto; height: 1px; }
+  .ev-rail::after { transform-origin: left; transform: scaleX(var(--ev-progress, 0)); }
+  .ev-rail .ev-tab { display: grid; gap: 1px; justify-items: start; align-content: start; padding: 13px 0 4px; }
+  .ev-tab::before { left: 0; top: 1px; }
+  .ev-tab[aria-current]::before { top: 0; left: 0; width: 9px; height: 9px; }
+  .ev-model { font-size: 14px; }
+  .ev-year, .ev-copy time { font-size: 11px; }
+  .ev-chapters { padding-top: 14px; }
+  .ev-panel { scroll-margin-top: calc(var(--ev-top) + var(--ev-bar, 112px) + 8px); }
+  #evolution .ev-copy h3 { font-size: clamp(21px, 5.4vw, 32px); }
+  #evolution .ev-copy p { font-size: 14px; }
+  .ev-frame { aspect-ratio: 16 / 10; }
+}
+/* Stacked chapters share one stage. Its trailing runway supplies the scroll distance. */
+.ev-enhanced .ev-stage {
+  position: sticky; top: var(--ev-top);
+}
+#evolution.ev-enhanced::after {
+  content: ''; display: block; height: var(--ev-runway);
+}
+.ev-enhanced .ev-chapters { display: grid; isolation: isolate; }
+.ev-enhanced .ev-panel {
+  grid-area: 1 / 1; display: grid; grid-template-rows: 1fr auto; margin: 0;
+  pointer-events: none;
+}
+.ev-enhanced .ev-panel:not([inert]) .ev-frame { pointer-events: auto; }
+.ev-enhanced .ev-copy { align-self: end; opacity: var(--ev-text, 1); }
+.ev-enhanced .ev-frame { opacity: var(--ev-image, 1); max-height: 60svh; }
+.ev-enhanced .ev-frame img { position: absolute; inset: 0; }
+@media (max-width: 700px) {
+  .ev-stage { display: block; }
+  .ev-enhanced .ev-frame { max-height: 48svh; }
+}
+#ev-player { border: 0; border-radius: 12px; padding: 0; background: #151b18; color: white; width: min(900px,94vw); max-width: 94vw; margin: auto; }
+#ev-player::backdrop { background: #0f1715cc; }
+.ev-player-bar { display: flex; align-items: center; justify-content: space-between; padding: 10px 16px; }
+.ev-dismiss { color: white; border: 1px solid #fff6; border-radius: 50%; background: none; width: 36px; height: 36px; cursor: pointer; font-size: 22px; }
+#ev-player video { display: block; width: 100%; max-height: 72vh; background: #000; }

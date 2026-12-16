@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="POISE：智元远征的通用小脑。基于 MBRL 训练的单套模型跟踪多种任务，结合 HOI 与深度信息完成物体交互与全身地形控制。">
+<title>运动级全身控制 — 智元 远征</title>
+
+<link rel="stylesheet" href="assets/s0.css"><link rel="stylesheet" href="assets/site-resources.css"><link rel="stylesheet" href="assets/site-theme.css"><link rel="stylesheet" href="assets/site-light.css?v=natural-20261105"><link rel="stylesheet" href="assets/site-editorial.css?v=20261117"><link rel="stylesheet" href="assets/site-pro.css?v=video-caption-2"><link rel="stylesheet" href="assets/featured-demos.css?v=1"><link rel="stylesheet" href="evolution/page-spacing.css?v=2"><link rel="stylesheet" href="assets/site-typography.css?v=reference-3"><link rel="stylesheet" href="assets/research-card-layout.css?v=2"><link rel="stylesheet" href="evolution/header-news-6d199848574b.css"></head>
+<body data-page="s0"><div class="page-entry-overlay" hidden aria-hidden="true"><img class="page-entry-poster" alt=""><video class="page-entry-video" muted playsinline loop preload="auto"></video><span class="page-entry-shade"></span><div class="page-entry-copy"><span class="page-entry-title"></span><span class="page-entry-description"></span></div></div><script src="assets/page-entry.js?v=teleoperation-title-1"></script>
+<a class="skip-link" href="#demos">跳到主要内容</a>
+<header class="pro-header"><div class="pro-header-inner"><a class="brand-lockup pro-brand" href="index.html" aria-label="智元 远征 — Home"><img src="assets/agibot-logo.png" alt="AGIBOT" width="243" height="58"><span class="team-signature"><span class="team-name">智元 远征</span><span class="team-fullname" hidden></span></span></a><div class="pro-actions"><nav class="pro-nav overview-nav" aria-label="Main navigation"><a href="index.html"><span data-site-zh="主页" data-site-en="Home">主页</span></a><a href="open-source.html"><span data-site-zh="开源" data-site-en="Open source">开源</span></a><a href="technical-reports.html"><span data-site-zh="研究" data-site-en="Research">研究</span></a><a href="news.html"><span data-site-zh="新闻" data-site-en="News">新闻</span></a><a class="pro-contact" href="mailto:zhangyi@agibot.com"><span data-site-zh="联系我们" data-site-en="Contact">联系我们</span></a></nav><nav class="language language-switch" aria-label="Language"><button type="button" data-lang="zh" aria-pressed="true">中</button><button type="button" data-lang="en" aria-pressed="false">EN</button></nav></div></div></header>
+<main>
+<section class="hero poise-hero" id="top" aria-labelledby="hero-title"><div class="poise-copy dir-head"><h1 id="hero-title">运动级全身控制</h1><p class="dir-projects"><span class="dir-projects-label">项目</span><a href="#approach">POISE</a></p><p class="poise-lede">一套通用小脑：同一个模型基于 MBRL 训练，跟踪动作、操作物体、在地形上行走，跌倒、被拉扯后还能自己恢复。</p><ul class="poise-caps" aria-label="能力"><li><a href="#cap-locomotion"><b>地形通行</b><span>3</span></a></li><li><a href="#cap-terrain"><b>全身适应</b><span>5</span></a></li><li><a href="#cap-contact"><b>接触交互</b><span>4</span></a></li><li><a href="#cap-force"><b>柔顺控制</b><span>5</span></a></li><li><a href="#cap-safety"><b>安全恢复</b><span>4</span></a></li></ul><div class="poise-links"><a class="poise-primary" href="#demos">观看 21 段演示 ↓</a></div></div><figure class="featured-demo">
+<figcaption class="demo-heading"><span><strong id="vault-title">翻越障碍与扰动恢复</strong><small>00:16</small></span></figcaption>
+<div class="hero-frame"><video class="case-player" src="assets/s0-demos/vault-recovery.mp4" poster="assets/s0-demos/vault-recovery.jpg" controls playsinline preload="none" aria-labelledby="vault-title"></video></div>
+</figure></section>
+<section class="poise-pillars" id="approach" aria-labelledby="approach-title"><div class="poise-inner"><h2 id="approach-title">POISE：一套通用小脑</h2><p class="poise-sub">下面四件事由同一个模型承担：策略、训练方式，以及两类交互能力。</p><div class="pillars"><article class="pillar"><h3>通用策略</h3><p>一套参数跟踪多种任务动作。新增任务在同一个模型上继续训练，不另起一个控制器。</p></article><article class="pillar"><h3>MBRL 训练</h3><p>训练路线为 MBRL（Model-Based Reinforcement Learning）：在学习的动力学模型上优化策略，减少真机试错。</p></article><article class="pillar"><h3>HOI 物体交互</h3><p>加入 Human–Object Interaction 建模，提高末端执行器在抓取、搬运与推拉时的精度。</p></article><article class="pillar"><h3>HSI 地形行走</h3><p>加入 Human–Scene Interaction 与深度信息，让同一策略完成地形上的全身控制（WBC）：楼梯、窄道与低姿态钻洞。</p></article></div></div></section><section class="showcase" id="demos" aria-label="能力展示 / Capabilities"><div class="wrap">
+<div class="capability-header" id="capabilities"><h2>能力演示</h2><p>以下 5 类共 21 段演示全部来自同一个通用小脑，按演示类型分组。</p></div>
+<div class="demo-grid" id="demo-grid">
+<article id="cap-locomotion" class="demo-card reveal" data-category="locomotion"><div class="demo-description"><div class="demo-copy"><span class="code mono">TERRAIN-AWARE LOCOMOTION</span><h3>地形通行</h3><p>撑越障碍、翻越与扰动恢复。</p><p class="cap-meta">3 段真机</p></div></div><div class="prow-right"><div class="task-videos prow-media"><button type="button" class="video-thumb" data-video-index="0" aria-label="放大查看：复杂地形通行 展示片 01" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M10 256H130V224H216V193H302V158H389V117H479V80H590M10 282H156V250H242V219H328V184H415V143H505V106H590M130 256L156 282M216 224L242 250M302 193L328 219M389 158L415 184M479 117L505 143"/><circle cx="371" cy="89" r="12"/><path d="M371 101L357 132L337 155M357 132L381 143L394 165M364 116L337 111M364 116L390 117" stroke-width="3"/></g></svg><span class="thumb-index mono">CLIP 01</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 01</span><span class="mono">VIEW ↗</span></span></button><button type="button" class="video-thumb" data-video-index="1" aria-label="放大查看：复杂地形通行 展示片 02" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M10 256H130V224H216V193H302V158H389V117H479V80H590M10 282H156V250H242V219H328V184H415V143H505V106H590M130 256L156 282M216 224L242 250M302 193L328 219M389 158L415 184M479 117L505 143"/><circle cx="371" cy="89" r="12"/><path d="M371 101L357 132L337 155M357 132L381 143L394 165M364 116L337 111M364 116L390 117" stroke-width="3"/></g></svg><span class="thumb-index mono">CLIP 02</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 02</span><span class="mono">VIEW ↗</span></span></button><button type="button" class="video-thumb" data-video-index="2" aria-label="放大查看：复杂地形通行 展示片 03" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M10 256H130V224H216V193H302V158H389V117H479V80H590M10 282H156V250H242V219H328V184H415V143H505V106H590M130 256L156 282M216 224L242 250M302 193L328 219M389 158L415 184M479 117L505 143"/><circle cx="371" cy="89" r="12"/><path d="M371 101L357 132L337 155M357 132L381 143L394 165M364 116L337 111M364 116L390 117" stroke-width="3"/></g></svg><span class="thumb-index mono">CLIP 03</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 03</span><span class="mono">VIEW ↗</span></span></button></div></div></article>
+<article id="cap-terrain" class="demo-card reveal" data-category="terrain"><div class="demo-description"><div class="demo-copy"><span class="code mono">TERRAIN-ADAPTIVE WHOLE-BODY MOTION</span><h3>全身适应</h3><p>楼梯、窄道、低姿态钻洞，以及带地形的动作编辑。</p><p class="cap-meta">3 段真机 · 2 段仿真</p></div></div><div class="prow-right"><div class="task-videos prow-media"><button type="button" class="video-thumb" data-video-index="0" aria-label="放大查看：全身协同适应地形 展示片 01" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M20 255L140 238L205 262L321 214L439 241L585 202M20 272L140 255L205 279L321 231L439 258L585 219"/><circle cx="310" cy="76" r="13"/><path d="M310 89L311 151L278 189L262 238M311 151L342 187L354 224M310 111L272 134L243 120M311 111L347 124L377 104" stroke-width="3"/><ellipse cx="311" cy="163" rx="95" ry="68" stroke-dasharray="3 9"/><path d="M310 80V259" stroke="#b7bec0" stroke-dasharray="5 7"/></g></svg><span class="thumb-index mono">CLIP 01</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 01</span><span class="mono">VIEW ↗</span></span></button><button type="button" class="video-thumb" data-video-index="1" aria-label="放大查看：全身协同适应地形 展示片 02" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M20 255L140 238L205 262L321 214L439 241L585 202M20 272L140 255L205 279L321 231L439 258L585 219"/><circle cx="310" cy="76" r="13"/><path d="M310 89L311 151L278 189L262 238M311 151L342 187L354 224M310 111L272 134L243 120M311 111L347 124L377 104" stroke-width="3"/><ellipse cx="311" cy="163" rx="95" ry="68" stroke-dasharray="3 9"/><path d="M310 80V259" stroke="#b7bec0" stroke-dasharray="5 7"/></g></svg><span class="thumb-index mono">CLIP 02</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 02</span><span class="mono">VIEW ↗</span></span></button><button type="button" class="video-thumb" data-video-index="2" aria-label="放大查看：全身协同适应地形 展示片 03" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M20 255L140 238L205 262L321 214L439 241L585 202M20 272L140 255L205 279L321 231L439 258L585 219"/><circle cx="310" cy="76" r="13"/><path d="M310 89L311 151L278 189L262 238M311 151L342 187L354 224M310 111L272 134L243 120M311 111L347 124L377 104" stroke-width="3"/><ellipse cx="311" cy="163" rx="95" ry="68" stroke-dasharray="3 9"/><path d="M310 80V259" stroke="#b7bec0" stroke-dasharray="5 7"/></g></svg><span class="thumb-index mono">CLIP 03</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 03</span><span class="mono">VIEW ↗</span></span></button></div></div></article>
+<article id="cap-contact" class="demo-card reveal" data-category="contact"><div class="demo-description"><div class="demo-copy"><span class="code mono">CONTACT-ADAPTIVE CONTROL</span><h3>接触交互</h3><p>抱箱、推门，以及推箱与踢箱。</p><p class="cap-meta">2 段真机 · 2 段仿真</p></div></div><div class="prow-right"><div class="task-videos prow-media"><button type="button" class="video-thumb" data-video-index="0" aria-label="放大查看：接触任务控制 展示片 01" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M30 261H570M366 137L429 118L471 149L408 169ZM366 137V199L408 232L471 211V149M408 169V232"/><circle cx="285" cy="68" r="12"/><path d="M285 80L297 143L276 192L260 257M297 143L330 195L342 257M289 104L329 131L370 151M289 104L314 157L367 184" stroke-width="3"/><circle cx="369" cy="151" r="19" stroke="#b7bec0"/><circle cx="367" cy="184" r="19" stroke="#b7bec0"/></g></svg><span class="thumb-index mono">CLIP 01</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 01</span><span class="mono">VIEW ↗</span></span></button><button type="button" class="video-thumb" data-video-index="1" aria-label="放大查看：接触任务控制 展示片 02" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M30 261H570M366 137L429 118L471 149L408 169ZM366 137V199L408 232L471 211V149M408 169V232"/><circle cx="285" cy="68" r="12"/><path d="M285 80L297 143L276 192L260 257M297 143L330 195L342 257M289 104L329 131L370 151M289 104L314 157L367 184" stroke-width="3"/><circle cx="369" cy="151" r="19" stroke="#b7bec0"/><circle cx="367" cy="184" r="19" stroke="#b7bec0"/></g></svg><span class="thumb-index mono">CLIP 02</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 02</span><span class="mono">VIEW ↗</span></span></button><button type="button" class="video-thumb" data-video-index="2" aria-label="放大查看：接触任务控制 展示片 03" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M30 261H570M366 137L429 118L471 149L408 169ZM366 137V199L408 232L471 211V149M408 169V232"/><circle cx="285" cy="68" r="12"/><path d="M285 80L297 143L276 192L260 257M297 143L330 195L342 257M289 104L329 131L370 151M289 104L314 157L367 184" stroke-width="3"/><circle cx="369" cy="151" r="19" stroke="#b7bec0"/><circle cx="367" cy="184" r="19" stroke="#b7bec0"/></g></svg><span class="thumb-index mono">CLIP 03</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 03</span><span class="mono">VIEW ↗</span></span></button></div></div></article>
+<article id="cap-force" class="demo-card reveal" data-category="force"><div class="demo-description"><div class="demo-copy"><span class="code mono">COMPLIANT WHOLE-BODY CONTROL</span><h3>柔顺控制</h3><p>单腿平衡、负重行走、牵手行走与全身柔顺。</p><p class="cap-meta">5 段真机</p></div></div><div class="prow-right"><div class="task-videos prow-media"><button type="button" class="video-thumb" data-video-index="0" aria-label="放大查看：外力下的柔顺控制 展示片 01" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M40 261H560"/><circle cx="307" cy="68" r="12"/><path d="M307 80L294 148L267 195L255 257M294 148L324 192L344 257M300 106L267 132L240 122M300 106L330 134L363 147" stroke-width="3"/><path d="M144 110H238M222 97L238 110L222 123" stroke="#b7bec0" stroke-width="2"/><ellipse cx="300" cy="164" rx="105" ry="86" stroke-dasharray="4 9"/><path d="M374 74Q420 163 380 234M392 60Q447 163 398 248"/></g></svg><span class="thumb-index mono">CLIP 01</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 01</span><span class="mono">VIEW ↗</span></span></button><button type="button" class="video-thumb" data-video-index="1" aria-label="放大查看：外力下的柔顺控制 展示片 02" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M40 261H560"/><circle cx="307" cy="68" r="12"/><path d="M307 80L294 148L267 195L255 257M294 148L324 192L344 257M300 106L267 132L240 122M300 106L330 134L363 147" stroke-width="3"/><path d="M144 110H238M222 97L238 110L222 123" stroke="#b7bec0" stroke-width="2"/><ellipse cx="300" cy="164" rx="105" ry="86" stroke-dasharray="4 9"/><path d="M374 74Q420 163 380 234M392 60Q447 163 398 248"/></g></svg><span class="thumb-index mono">CLIP 02</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 02</span><span class="mono">VIEW ↗</span></span></button><button type="button" class="video-thumb" data-video-index="2" aria-label="放大查看：外力下的柔顺控制 展示片 03" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M40 261H560"/><circle cx="307" cy="68" r="12"/><path d="M307 80L294 148L267 195L255 257M294 148L324 192L344 257M300 106L267 132L240 122M300 106L330 134L363 147" stroke-width="3"/><path d="M144 110H238M222 97L238 110L222 123" stroke="#b7bec0" stroke-width="2"/><ellipse cx="300" cy="164" rx="105" ry="86" stroke-dasharray="4 9"/><path d="M374 74Q420 163 380 234M392 60Q447 163 398 248"/></g></svg><span class="thumb-index mono">CLIP 03</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 03</span><span class="mono">VIEW ↗</span></span></button></div></div></article>
+<article id="cap-safety" class="demo-card reveal" data-category="safety"><div class="demo-description"><div class="demo-copy"><span class="code mono">PROTECT. RECOVER. CONTINUE.</span><h3>安全恢复</h3><p>高处落地、摔倒缓冲、起身与单臂支撑恢复。</p><p class="cap-meta">4 段真机</p></div></div><div class="prow-right"><div class="task-videos prow-media"><button type="button" class="video-thumb" data-video-index="0" aria-label="放大查看：安全保护与恢复 展示片 01" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M40 261H560"/><g opacity=".5"><circle cx="160" cy="140" r="11"/><path d="M163 153L193 186L214 218L251 247M193 186L181 228L154 255M176 169L142 209L126 255" stroke-width="3"/></g><circle cx="415" cy="71" r="12"/><path d="M415 83L413 149L389 197L377 257M413 149L436 196L447 257M414 108L381 132L363 163M414 108L443 131L463 161" stroke-width="3"/><path d="M261 145Q304 102 353 142M340 121L353 142L331 145" stroke="#b7bec0" stroke-width="2"/></g></svg><span class="thumb-index mono">CLIP 01</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 01</span><span class="mono">VIEW ↗</span></span></button><button type="button" class="video-thumb" data-video-index="1" aria-label="放大查看：安全保护与恢复 展示片 02" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M40 261H560"/><g opacity=".5"><circle cx="160" cy="140" r="11"/><path d="M163 153L193 186L214 218L251 247M193 186L181 228L154 255M176 169L142 209L126 255" stroke-width="3"/></g><circle cx="415" cy="71" r="12"/><path d="M415 83L413 149L389 197L377 257M413 149L436 196L447 257M414 108L381 132L363 163M414 108L443 131L463 161" stroke-width="3"/><path d="M261 145Q304 102 353 142M340 121L353 142L331 145" stroke="#b7bec0" stroke-width="2"/></g></svg><span class="thumb-index mono">CLIP 02</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 02</span><span class="mono">VIEW ↗</span></span></button><button type="button" class="video-thumb" data-video-index="2" aria-label="放大查看：安全保护与恢复 展示片 03" aria-haspopup="dialog"><span class="film"><span class="film-bg"></span><span class="film-grid"></span><svg class="scene" viewBox="0 0 600 300" aria-hidden="true"><g fill="none" stroke="#b3b3b3"><path d="M40 261H560"/><g opacity=".5"><circle cx="160" cy="140" r="11"/><path d="M163 153L193 186L214 218L251 247M193 186L181 228L154 255M176 169L142 209L126 255" stroke-width="3"/></g><circle cx="415" cy="71" r="12"/><path d="M415 83L413 149L389 197L377 257M413 149L436 196L447 257M414 108L381 132L363 163M414 108L443 131L463 161" stroke-width="3"/><path d="M261 145Q304 102 353 142M340 121L353 142L331 145" stroke="#b7bec0" stroke-width="2"/></g></svg><span class="thumb-index mono">CLIP 03</span><span class="thumb-play" aria-hidden="true">↗</span><span class="thumb-placeholder">视频预留</span></span><span class="thumb-caption"><span>展示片 03</span><span class="mono">VIEW ↗</span></span></button></div></div></article>
+</div></div></section>
+
+
+
+</main><footer class="pro-footer"><div class="pro-footer-inner"><div class="pro-footer-brand"><a class="brand-lockup" href="index.html" aria-label="智元 远征 — Home"><img src="assets/agibot-logo.png" alt="AGIBOT" width="243" height="58"><span class="team-signature"><span class="team-name">智元 远征</span></span></a><p><span data-site-zh="智元机器人人形智能研究团队" data-site-en="Humanoid intelligence research at AGIBOT">智元机器人人形智能研究团队</span></p></div><nav class="pro-footer-col" aria-label="Research"><h2><span data-site-zh="研究方向" data-site-en="Research">研究方向</span></h2><a href="s2.html"><span data-site-zh="长程自主" data-site-en="Long-Horizon Autonomy">长程自主</span></a><a href="s1.html"><span data-site-zh="自主移动操作" data-site-en="Autonomous Loco-Manipulation">自主移动操作</span></a><a href="teleop.html"><span data-site-zh="全身灵巧遥操作" data-site-en="Whole-Body Dexterous Teleoperation">全身灵巧遥操作</span></a><a href="s0.html" aria-current="page"><span data-site-zh="运动级全身控制" data-site-en="Athletic Whole-Body Control">运动级全身控制</span></a></nav><nav class="pro-footer-col" aria-label="Resources"><h2><span data-site-zh="资源" data-site-en="Resources">资源</span></h2><a href="open-source.html"><span data-site-zh="开源" data-site-en="Open source">开源</span></a><a href="technical-reports.html"><span data-site-zh="研究" data-site-en="Research">研究</span></a></nav><div class="pro-footer-col"><h2><span data-site-zh="联系" data-site-en="Contact">联系</span></h2><a href="mailto:zhangyi@agibot.com"><span data-site-zh="联系我们" data-site-en="Contact us">联系我们</span></a></div></div><div class="pro-footer-base"><span>© 2026 AGIBOT</span><a href="#"><span data-site-zh="回到顶部" data-site-en="Back to top">回到顶部</span></a></div></footer>
+
+<dialog class="video-modal" id="video-modal" aria-labelledby="modal-title">
+<div class="modal-head"><div><p class="modal-kicker mono" id="modal-kicker"></p><h2 class="modal-title" id="modal-title"></h2></div><button type="button" class="modal-close" aria-label="关闭视频 / Close video">×</button></div>
+<div class="modal-stage" id="modal-stage"></div>
+<div class="modal-foot"><span class="modal-counter mono" id="modal-counter"></span><div class="modal-controls"><button type="button" id="modal-prev" aria-label="上一个视频 / Previous video">←</button><button type="button" id="modal-next" aria-label="下一个视频 / Next video">→</button></div></div>
+</dialog>
+<script>
+/* 每个任务支持任意数量视频。复制一行即可新增，src 填视频路径，poster 填封面路径（可选）。 */
+const CAPABILITY_VIDEOS = {
+  "locomotion": [
+    {
+      "title": "双手撑越障碍",
+      "titleEn": "Two-hand vault",
+      "src": "assets/s0-demos/two-hand-vault.mp4",
+      "poster": "assets/s0-demos/two-hand-vault.jpg",
+      "duration": 6.871655
+    },
+    {
+      "title": "翻越障碍与扰动恢复",
+      "titleEn": "Vaulting with recovery",
+      "src": "assets/s0-demos/vault-recovery.mp4",
+      "poster": "assets/s0-demos/vault-recovery.jpg",
+      "duration": 15.601995
+    },
+    {
+      "title": "单手撑越障碍",
+      "titleEn": "One-hand vault",
+      "src": "assets/s0-demos/one-hand-vault.mp4",
+      "poster": "assets/s0-demos/one-hand-vault.jpg",
+      "duration": 5.037007
+    }
+  ],
+  "terrain": [
+    {
+      "title": "楼梯上的动作适应",
+      "titleEn": "Motion adaptation on stairs",
+      "src": "assets/s0-demos/stair-motion.mp4",
+      "poster": "assets/s0-demos/stair-motion.jpg",
+      "duration": 3.366667
+    },
+    {
+      "title": "窄道通行",
+      "titleEn": "Narrow-path traversal",
+      "src": "assets/s0-demos/narrow-path.mp4",
+      "poster": "assets/s0-demos/narrow-path.jpg",
+      "duration": 4.805011
+    },
+    {
+      "title": "低姿态钻洞",
+      "titleEn": "Low-clearance crawling",
+      "src": "assets/s0-demos/obstacle-crawl.mp4",
+      "poster": "assets/s0-demos/obstacle-crawl.jpg",
+      "duration": 7.568005
+    },
+    {
+      "title": "满足物理约束的带地形动作编辑 · 仿真 01",
+      "titleEn": "Physics-constrained motion editing with terrain · Simulation 01",
+      "src": "assets/s0-demos/terrain-simulation-01.mp4",
+      "poster": "assets/s0-demos/terrain-simulation-01.jpg",
+      "duration": 5.033333
+    },
+    {
+      "title": "满足物理约束的带地形动作编辑 · 仿真 02",
+      "titleEn": "Physics-constrained motion editing with terrain · Simulation 02",
+      "src": "assets/s0-demos/terrain-simulation-02.mp4",
+      "poster": "assets/s0-demos/terrain-simulation-02.jpg",
+      "duration": 5.033333
+    }
+  ],
+  "contact": [
+    {
+      "title": "抱箱交互",
+      "titleEn": "Box carrying",
+      "src": "assets/s0-demos/box-carrying.mp4",
+      "poster": "assets/s0-demos/box-carrying.jpg",
+      "duration": 15.207619
+    },
+    {
+      "title": "推门而入",
+      "titleEn": "Push the door and enter",
+      "src": "assets/s0-demos/door-opening.mp4",
+      "poster": "assets/s0-demos/door-opening.jpg",
+      "duration": 9.388021
+    },
+    {
+      "title": "推箱子仿真",
+      "titleEn": "Box pushing · Simulation",
+      "src": "assets/s0-demos/box-pushing-reference-tracking.mp4",
+      "poster": "assets/s0-demos/box-pushing-reference-tracking.jpg",
+      "duration": 53.180313
+    },
+    {
+      "title": "踢箱子仿真",
+      "titleEn": "Box kicking · Simulation",
+      "src": "assets/s0-demos/box-kicking-cropped.mp4",
+      "poster": "assets/s0-demos/box-kicking-cropped.jpg",
+      "duration": 32.2
+    }
+  ],
+  "force": [
+    {
+      "title": "单腿平衡",
+      "titleEn": "Single-leg balance",
+      "src": "assets/s0-demos/single-leg-balance.mp4",
+      "poster": "assets/s0-demos/single-leg-balance.jpg",
+      "duration": 20.872993
+    },
+    {
+      "title": "负重行走",
+      "titleEn": "Loaded walking",
+      "src": "assets/s0-demos/loaded-walking-trails-5s-v2.mp4",
+      "poster": "assets/s0-demos/loaded-walking-trails-5s-v2.jpg",
+      "duration": 23.009002
+    },
+    {
+      "title": "全身柔顺交互",
+      "titleEn": "Whole-body compliance",
+      "src": "assets/s0-demos/whole-body-compliance.mp4",
+      "poster": "assets/s0-demos/whole-body-compliance.jpg",
+      "duration": 16.507937
+    },
+    {
+      "title": "牵手走路",
+      "titleEn": "Hand-guided walking",
+      "src": "assets/s0-demos/hand-guided-walking.mp4",
+      "poster": "assets/s0-demos/hand-guided-walking.jpg",
+      "duration": 7.8
+    },
+    {
+      "title": "原地重物",
+      "titleEn": "Stationary load handling",
+      "src": "assets/s0-demos/stationary-load.mp4",
+      "poster": "assets/s0-demos/stationary-load.jpg",
+      "duration": 16.7
+    }
+  ],
+  "safety": [
+    {
+      "title": "高处落地缓冲",
+      "titleEn": "Landing from height",
+      "src": "assets/s0-demos/landing.mp4",
+      "poster": "assets/s0-demos/landing.jpg",
+      "duration": 9.433333
+    },
+    {
+      "title": "摔倒缓冲",
+      "titleEn": "Fall cushioning",
+      "src": "assets/s0-demos/fall-cushioning.mp4",
+      "poster": "assets/s0-demos/fall-cushioning.jpg",
+      "duration": 18.481633
+    },
+    {
+      "title": "摔倒后起身",
+      "titleEn": "Getting up after a fall",
+      "src": "assets/s0-demos/get-up.mp4",
+      "poster": "assets/s0-demos/get-up.jpg",
+      "duration": 31.345011
+    },
+    {
+      "title": "单臂支撑恢复",
+      "titleEn": "Single-arm recovery",
+      "src": "assets/s0-demos/single-arm-recovery.mp4",
+      "poster": "assets/s0-demos/single-arm-recovery.jpg",
+      "duration": 7.753991
+    }
+  ]
+};
+
+// Keep the same language preference as the homepage and S1.
+let language='zh';
+const TRANSLATIONS={"POISE：一套通用小脑": "POISE: one general cerebellum","项目": "Project","运动级全身控制": "Athletic Whole-Body Control","一套通用小脑：同一个模型基于 MBRL 训练，跟踪动作、操作物体、在地形上行走，跌倒、被拉扯后还能自己恢复。": "One general-purpose cerebellum: a single MBRL-trained model tracks motion, handles objects and walks across terrain, and recovers on its own after falls or pulls.", "通用策略": "One policy", "一套参数跟踪多种任务动作。新增任务在同一个模型上继续训练，不另起一个控制器。": "One set of parameters tracks many task motions. New tasks continue training the same model rather than starting another controller.", "MBRL 训练": "Trained with MBRL", "训练路线为 MBRL（Model-Based Reinforcement Learning）：在学习的动力学模型上优化策略，减少真机试错。": "Trained with MBRL, model-based reinforcement learning: the policy is optimized against a learned dynamics model, reducing trial and error on the robot.", "HOI 物体交互": "HOI: object interaction", "加入 Human–Object Interaction 建模，提高末端执行器在抓取、搬运与推拉时的精度。": "Human–object interaction modelling improves end-effector precision in grasping, carrying, pushing and pulling.", "HSI 地形行走": "HSI: terrain locomotion", "加入 Human–Scene Interaction 与深度信息，让同一策略完成地形上的全身控制（WBC）：楼梯、窄道与低姿态钻洞。": "Human–scene interaction plus depth input let the same policy handle whole-body control over terrain: stairs, narrow paths and low-clearance crawling.", "一套通用小脑": "One general cerebellum", "下面四件事由同一个模型承担：策略、训练方式，以及两类交互能力。": "The same model covers all four: one policy, one training approach, and two kinds of interaction.", "能力演示": "Capabilities", "以下 5 类共 21 段演示全部来自同一个通用小脑，按演示类型分组。": "All 21 clips below come from the same general cerebellum, grouped by demonstration type.", "方法": "Approach","地形通行": "Locomotion", "全身适应": "Terrain adaptation", "接触交互": "Contact", "柔顺控制": "Compliance", "安全恢复": "Recovery", "通用小脑：面向通行、地形、接触、柔顺与跌倒恢复的人形全身控制。": "A general-purpose cerebellum: whole-body humanoid control for locomotion, terrain, contact, compliance and fall recovery.", "观看 21 段演示 ↓": "Watch 21 clips ↓", "SONIC for A3 开源 ↗": "SONIC for A3 open source ↗", "开源": "Open source", "能力演示": "Capabilities", "21 段，其中 17 段真机、4 段仿真。点击缩略图播放。": "21 clips: 17 on the robot, 4 in simulation. Select a thumbnail to play.", "撑越障碍、翻越与扰动恢复。": "Vaulting, climbing over obstacles and recovering from pushes.", "3 段真机": "3 real", "楼梯、窄道、低姿态钻洞，以及带地形的动作编辑。": "Stairs, narrow paths, low-clearance crawling and terrain-aware motion editing.", "3 段真机 · 2 段仿真": "3 real · 2 sim", "抱箱、推门，以及推箱与踢箱。": "Carrying a box, pushing through a door, pushing and kicking boxes.", "2 段真机 · 2 段仿真": "2 real · 2 sim", "单腿平衡、负重行走、牵手行走与全身柔顺。": "Single-leg balance, loaded and hand-guided walking, whole-body compliance.", "5 段真机": "5 real", "高处落地、摔倒缓冲、起身与单臂支撑恢复。": "Landing from height, fall cushioning, getting up and single-arm recovery.", "4 段真机": "4 real", "训练适配与预训练权重、MuJoCo sim2sim、ONNX / RKNN 端侧部署。公开策略覆盖基础行走与简单操作，暂不支持跪姿、躺倒、起身和快速奔跑。": "Training adaptation and pretrained weights, MuJoCo sim2sim, ONNX / RKNN on-device deployment. The public policy covers basic walking and simple manipulation; kneeling, lying down, getting up and fast running are not yet supported.", "项目详情 ↗": "Project details ↗","现状": "Status", "已验证": "Shown", "已开源": "Open source", "下一步": "Next", "17 段真机、4 段仿真，覆盖通行、地形、接触、柔顺、恢复 5 类能力。": "17 real-robot and 4 simulation clips across 5 capabilities: locomotion, terrain, contact, compliance and recovery.", "SONIC for A3 / A3U：训练、MuJoCo sim2sim、ONNX / RKNN 部署。暂不支持跪姿、躺倒、起身和快速奔跑。": "SONIC for A3 / A3U: training, MuJoCo sim2sim, ONNX / RKNN deployment. Kneeling, lying down, getting up and fast running are not yet supported.", "控制器直接接收任务约束；评测加入任务完成率、稳定性与安全性。": "Feed task constraints into the controller; add task completion, stability and safety to evaluation.","已验证：17 段真机、4 段仿真": "Shown: 17 real-robot clips, 4 in simulation", "已开源：SONIC for A3 / A3U": "Open source: SONIC for A3 / A3U", "下一步：把任务约束接入控制": "Next: bring task constraints into control", "真机覆盖撑越障碍、楼梯、窄道与低姿态钻洞，抱箱与推门，单腿平衡、负重行走与牵手行走，以及高处落地、摔倒缓冲、起身和单臂支撑恢复。推箱、踢箱与带地形动作编辑目前在仿真中验证。": "On the robot: vaulting, stairs, narrow paths and low-clearance crawling; box carrying and door entry; single-leg balance, loaded and hand-guided walking; landing, fall cushioning, getting up and single-arm recovery. Box pushing, box kicking and terrain-aware motion editing are validated in simulation.", "公开训练适配与预训练权重、MuJoCo sim2sim（含踝部与腰部串并联关节求解），以及 ONNX / RKNN 端侧部署。公开策略覆盖基础行走与简单操作，不含跪姿、躺倒、起身和快速奔跑。": "Released training adaptation and pretrained weights, MuJoCo sim2sim with ankle and waist parallel-linkage solving, and ONNX / RKNN on-device deployment. The public policy covers basic walking and simple manipulation, not kneeling, lying down, getting up or fast running.", "让控制器直接接收任务约束：搬运时保持物体稳定，操作时维持有效接触。评测从动作跟踪误差扩展到任务完成率、稳定性与安全性三项。": "Feed task constraints directly into the controller: keep carried objects stable and hold useful contact during manipulation. Extend evaluation from tracking error to task completion, stability and safety.","地形、接触、外力与跌倒恢复下的全身控制": "Whole-body control across terrain, contact, external force and falls", "21 段演示 ↓": "21 clips ↓", "能力演示": "Capabilities", "5 类能力，21 段真机与仿真片段。点击缩略图播放。": "5 capabilities, 21 real-robot and simulation clips. Select a thumbnail to play.", "下一代 S0 不只跟踪参考动作，而是根据场景、任务与身体状态持续调整全身行动，以任务完成度、稳定性与安全性衡量控制效果。": "The next S0 goes beyond tracking reference motion: it adapts whole-body action to the scene, task and body state, and is measured by task completion, stability and safety.", "技术路线": "Approach", "概览": "Overview","跳到主要内容": "Skip to content", "反射式小脑": "Reflexive Cerebellum", "能力展示": "Capabilities", "技术理念": "Approach", "感知世界，自如行动。": "Sense the world. Move with confidence.", "探索能力 ↓": "Explore capabilities ↓", "大脑表达意图。": "Intelligence sets intent.", "小脑，让行动落地。": "Control grounds action.", "真实世界里，没有两次完全相同的接触，也没有永远平整的地面。让机器人完成动作，需要持续应对环境与身体的变化。": "No two contacts are identical, and no terrain stays perfectly level. A robot must continually adapt to changes in its body and environment.", "S0 是我们探索的反射式小脑。": "S0 explores a foundation for perception and control. ", "上层给出动作与意图，底层围绕地形、接触和外力进行适应，让平衡、柔顺与安全成为全身控制的一部分。": "High-level intent meets low-level adaptation to terrain, contact and external forces, bringing balance, compliance and safety into whole-body control.", "感知与控制相连": "Connect perception and control", "面向全身协调": "Coordinate the whole body", "从物理交互出发": "Ground learning in interaction", "让行动，走进真实世界。": "Bring action into the real world.", "五个研究方向，一条感控主线。": "Five directions. One foundation.", "从连续通行到全身交互，呈现 S0 的能力探索。": "Explore S0, from continuous locomotion to whole-body interaction.", "翻越障碍与扰动恢复 · 实拍演示": "Vaulting with recovery · Robot demonstration", "翻越障碍与扰动恢复": "Vaulting with recovery", "双手撑越 / 外力扰动 / 恢复行动": "Two-hand vault / Perturbation / Recovery", "每个任务，多段展示。点击缩略图放大查看。": "Multiple clips per task. Select a thumbnail to expand.", "全部方向": "All directions", "地形通行": "Locomotion", "全身适应": "Adaptation", "接触交互": "Contact", "柔顺控制": "Compliance", "安全恢复": "Recovery", "复杂地形通行": "Terrain locomotion", "围绕速度指令下的地形通行，探索立体地形适应与双臂参与的攀爬。": "Explore velocity-commanded locomotion across varied terrain, including climbing with support from both arms.", "视频预留": "Coming soon", "展示片 01": "Demo 01", "展示片 02": "Demo 02", "展示片 03": "Demo 03", "全身协同适应地形": "Whole-body terrain adaptation", "在给定动作与意图的同时，研究身体对地形的适应，以及动作执行中的平衡。": "Study how the body adapts to terrain and maintains balance while following motion references and intent.", "接触任务控制": "Contact-based task control", "面向搬运与物体交互，探索接触适应的反射控制，将上层意图连接到全身执行。": "Explore contact-adaptive reflex control for carrying and object interaction, connecting high-level intent to whole-body execution.", "外力下的柔顺控制": "Compliant control under external force", "围绕 soft control，研究外力作用下的全身适应，在柔顺响应中维持身体平衡。": "Study compliant whole-body responses to external forces, balancing adaptation with stability.", "安全保护与恢复": "Safety and recovery", "研究失衡风险下的主动缓冲与身体保护，以及摔倒后的自然起身，让恢复成为行动的一部分。": "Study active cushioning and body protection when balance is at risk, and getting up after a fall, making recovery part of action.", "视频展示特定场景下的机器人实测片段；更多任务视频与验证结果将持续补充。": "These clips show robot demonstrations under specific conditions. More task videos and validation results will follow.", "意图之下，": "Behind intent,", "是与世界交互的能力。": "the ability to interact.", "大脑负责意图与模糊控制。": "High-level intelligence provides intent and coarse guidance.", "小脑负责平衡，以及地形、接触和力的适应。": "Low-level control handles balance and adaptation to terrain, contact and force.", "上层意图": "High-level intent", "速度指令 / 动作参考": "Velocity / Motion references", "任务与动作意图": "Task and motion intent", "地形适应": "Terrain adaptation", "接触适应": "Contact adaptation", "力适应": "Force adaptation", "全身平衡": "Whole-body balance", "安全与恢复": "Safety and recovery", "全身行动": "Physical action", "通行 / 动作执行": "Locomotion / Motion execution", "物体交互 / 柔顺响应": "Interaction / Compliant response", "↳ 环境与身体反馈 · 支撑感知与控制的持续适应 ↲": "↳ Body and environment feedback · Continuous adaptation ↲", "让适应进入底层控制": "Build adaptation into control", "将地形、接触与外力变化纳入感控研究，探索能够响应真实物理条件的全身控制。": "Explore whole-body control that responds to physical conditions by accounting for changes in terrain, contact and external forces.", "从局部动作到全身协同": "Coordinate beyond individual joints", "手、足、躯干共同参与行动。在交互与移动中，协调动作执行和身体平衡。": "Hands, feet and torso act together, coordinating motion and balance during locomotion and interaction.", "为上层智能提供行动基础": "Ground higher-level intelligence", "围绕上层动作与意图开展接口衔接，让反射式小脑支撑更丰富的全身作业能力。": "Connect high-level motion and intent through control interfaces to support a broader range of whole-body tasks.", "让智能拥有": "Give intelligence", "行动的底气。": "a foundation for action.", "我们希望下一代 S0 从可靠的动作执行，走向可靠的任务执行：结合场景与任务理解，在地形、接触和外力变化中保持稳定，为人形机器人持续完成真实工作提供行动基础。": "We aim to advance S0 from reliable motion execution toward reliable task execution: responding to the scene and task while maintaining stability across changing terrain, contact and external forces, so humanoids can keep working in the real world.", "回到能力展示": "Back to capabilities", "探索感控理念": "Explore the approach", "反射式小脑 · Research preview": "Reflexive Cerebellum · Research preview", "回到顶部 ↑": "Back to top ↑", "← 上一个": "← Previous", "下一个 →": "Next →", "从跟随动作，": "From tracking motion,", "到稳定完成工作。": "to reliable task execution.", "Motion tracking 是起点。": "Motion tracking is the starting point.", "下一代 S0 要结合场景、任务与身体状态，持续调整全身行动，让机器人在真实变化中把工作完成。": "The next S0 should adapt whole-body action to the scene, task and body state, enabling robots to complete work as real-world conditions change.", "任务与场景": "Task and context", "任务目标 / 场景约束": "Task goals / Scene constraints", "动作参考 / 身体状态": "Motion references / Body state", "场景适应": "Scene adaptation", "接触与力调节": "Contact and force regulation", "稳定完成工作": "Reliable task execution", "移动 / 搬运 / 操作": "Locomotion / Carrying / Manipulation", "持续反馈 / 恢复执行": "Continuous feedback / Resuming execution", "↳ 场景、接触与身体反馈 · 依据执行情况持续调整 ↲": "↳ Scene, contact and body feedback · Adapt throughout execution ↲", "把执行条件纳入控制": "Bring context into control", "地形、空间、接触和负载会改变动作的可行性。我们希望 S0 根据现场条件调整支撑、姿态与力的响应，让动作适合当下的环境。": "Terrain, space, contact and payload affect which actions are feasible. We aim for S0 to adapt support, posture and force responses to the conditions at hand.", "围绕任务组织全身行动": "Coordinate the body around the task", "动作参考提供引导，任务决定执行约束。搬运时保持物体稳定、操作时维持有效接触，让移动、手部动作与身体平衡共同服务于任务。": "Motion references guide execution; tasks define its constraints. Keep carried objects stable and maintain useful contact during manipulation, coordinating locomotion, hand motion and balance around the task.", "以稳定完成为目标": "Aim for reliable completion", "衡量控制能力，既看动作跟踪，也看任务完成度、稳定性与安全性。通过持续反馈和扰动恢复，让执行能够应对变化、继续推进。": "Assess control through motion tracking, task completion, stability and safety. Use continuous feedback and disturbance recovery to keep execution moving as conditions change."};
+function t(zh){return language==='en'?(TRANSLATIONS[zh]||zh):zh}
+function clipTitle(clip){return language==='en'?(clip.titleEn||t(clip.title)):clip.title}
+
+const modal=document.querySelector('#video-modal'),stage=document.querySelector('#modal-stage');
+const previous=document.querySelector('#modal-prev'),next=document.querySelector('#modal-next');
+let activeTask=null,activeIndex=0,trigger=null;
+function clearStage(){const video=stage.querySelector('video');if(video){video.pause();video.removeAttribute('src');video.load()}stage.replaceChildren()}
+function showClip(){
+  clearStage();
+  const clips=CAPABILITY_VIDEOS[activeTask],clip=clips[activeIndex];
+  const card=document.querySelector('[data-category="'+activeTask+'"]');
+  document.querySelector('#modal-kicker').textContent=card.querySelector('.code').textContent;
+  document.querySelector('#modal-title').textContent=card.querySelector('h3').textContent+' / '+clipTitle(clip);
+  document.querySelector('#modal-counter').textContent=String(activeIndex+1).padStart(2,'0')+' / '+String(clips.length).padStart(2,'0');
+  previous.disabled=activeIndex===0;next.disabled=activeIndex===clips.length-1;
+  const scene=card.querySelector('.scene').cloneNode(true);stage.appendChild(scene);
+  const empty=document.createElement('div');empty.className='modal-empty';
+  const icon=document.createElement('span');icon.className='thumb-play';icon.setAttribute('aria-hidden','true');icon.textContent='Coming soon';
+  const message=document.createElement('p');message.textContent=(language==='en'?'Task video reserved · ':'视频预留位置 · ')+clipTitle(clip);
+  empty.append(icon,message);if(!clip.src)stage.appendChild(empty);
+  if(clip.src){const video=document.createElement('video');video.defaultMuted=true;video.muted=true;video.src=clip.src;video.controls=true;video.playsInline=true;video.preload='metadata';video.setAttribute('aria-label',clipTitle(clip));if(clip.poster)video.poster=clip.poster;video.addEventListener('error',()=>{video.remove();stage.appendChild(empty);icon.textContent=language==='en'?'Video unavailable':'视频暂不可用';message.textContent=language==='en'?'Video unavailable. Please check the asset path.':'视频暂不可用，请检查素材路径。'});stage.appendChild(video)}
+}
+function openClip(category,index,button){activeTask=category;activeIndex=index;trigger=button;showClip();modal.showModal();document.documentElement.classList.add('modal-open')}
+document.querySelectorAll('.demo-card').forEach(card=>{
+  const gallery=card.querySelector('.task-videos'),template=gallery.querySelector('.video-thumb').cloneNode(true);
+  gallery.replaceChildren();
+  CAPABILITY_VIDEOS[card.dataset.category].forEach((clip,index)=>{
+    const button=template.cloneNode(true);button.dataset.videoIndex=String(index);
+    button.setAttribute('aria-label','放大查看：'+card.querySelector('h3').textContent+' '+clip.title);
+    button.querySelector('.thumb-index').textContent='CLIP '+String(index+1).padStart(2,'0');
+    button.querySelector('.thumb-caption span').textContent=clip.title;
+    if(clip.src){
+      button.classList.add('has-video');button.querySelector('.thumb-placeholder').textContent='点击播放';
+      const seconds=Math.round(clip.duration||0);
+      button.querySelector('.thumb-caption .mono').textContent=seconds?String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0'):'VIDEO';
+    }
+    if(clip.poster){const image=document.createElement('img');image.className='thumb-poster';image.src=clip.poster;image.alt='';image.loading='lazy';image.addEventListener('error',()=>image.remove());button.querySelector('.film').insertBefore(image,button.querySelector('.thumb-play'))}
+    button.addEventListener('click',()=>openClip(card.dataset.category,index,button));gallery.appendChild(button);
+  });
+});
+function moveClip(delta){const index=activeIndex+delta;if(index>=0&&index<CAPABILITY_VIDEOS[activeTask].length){activeIndex=index;showClip()}}
+previous.addEventListener('click',()=>moveClip(-1));next.addEventListener('click',()=>moveClip(1));
+modal.querySelector('.modal-close').addEventListener('click',()=>modal.close());
+modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}});
+modal.addEventListener('keydown',e=>{if(e.target.tagName==='VIDEO')return;if(e.key==='ArrowLeft'){e.preventDefault();moveClip(-1)}if(e.key==='ArrowRight'){e.preventDefault();moveClip(1)}});
+modal.addEventListener('close',()=>{clearStage();document.documentElement.classList.remove('modal-open');if(trigger)trigger.focus()});
+
+const filters=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('.demo-card')];
+filters.forEach(button=>button.addEventListener('click',()=>{filters.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));cards.forEach(card=>{card.hidden=button.dataset.filter!=='all'&&card.dataset.category!==button.dataset.filter;if(!card.hidden)card.classList.add('visible')})}));
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('js-motion');const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.08});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el))}
+// Capture text nodes once, preserving headings, line breaks and inline structure.
+const translatedNodes=[];
+const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+while(walker.nextNode()){
+  const node=walker.currentNode;
+  if(node.parentElement.closest('script,style,.task-videos'))continue;
+  const zh=node.textContent.trim();
+  if(TRANSLATIONS[zh])translatedNodes.push({node,zh});
+}
+function setLanguage(lang){
+  language=lang;document.documentElement.lang=lang==='en'?'en':'zh-CN';
+  document.title=(lang==='en'?'Athletic Whole-Body Control':'运动级全身控制')+' — 智元 远征';
+  translatedNodes.forEach(({node,zh})=>node.textContent=t(zh));
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===lang)));
+  document.querySelectorAll('.demo-card').forEach(card=>{
+    card.querySelectorAll('.video-thumb').forEach((button,index)=>{
+      const clip=CAPABILITY_VIDEOS[card.dataset.category][index];
+      button.querySelector('.thumb-caption span').textContent=clipTitle(clip);
+      button.querySelector('.thumb-placeholder').textContent=clip.src?(lang==='en'?'Play video':'点击播放'):t('视频预留');
+      button.setAttribute('aria-label',(lang==='en'?'View: ':'放大查看：')+card.querySelector('h3').textContent+' '+clipTitle(clip));
+    });
+  });
+  if(modal.open)showClip();
+  try{localStorage.setItem('agibot-language',lang)}catch{}
+}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>setLanguage(b.dataset.lang)));
+try{if(localStorage.getItem('agibot-language')==='en')language='en'}catch{}
+setLanguage(language);
+</script>
+<script src="assets/site-chrome.js"></script><script src="assets/project-videos.js?v=3"></script></body></html>

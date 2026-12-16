@@ -1,0 +1,61 @@
+@font-face {
+  font-family: "Newsreader";
+  src: url("fonts/newsreader.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Noto Serif SC";
+  src: url("fonts/noto-serif-sc-page.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 300 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("fonts/ibm-plex-mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+:root {
+  --font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+  --font-serif: "Newsreader", "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-mono: "IBM Plex Mono", "SF Mono", ui-monospace, monospace;
+  --font: var(--font-sans);
+  --story-font: var(--font-serif);
+  --date-font: var(--font-mono);
+}
+
+html body,
+html body button,
+html body input,
+html body select,
+html body textarea {
+  font-family: var(--font-sans) !important;
+}
+
+html body :is(h1, h2, h3, h4, .display, .team-name, .ev-point h3, .news-heading, .news-article h1, .news-article h2) {
+  font-family: var(--font-serif) !important;
+  font-weight: 400;
+  font-feature-settings: "kern" 1, "liga" 1;
+}
+
+html body .mono,
+html body :is(time, .thumb-caption .mono, .clip-caption small) {
+  font-family: var(--font-mono) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The LIFE hero used a page-specific sans override. */
+#main .life-cover .film-copy.dir-head h1,
+#research .panel .model,
+#research .wide-title {
+  font-family: var(--font-serif) !important;
+  font-weight: 400 !important;
+  letter-spacing: -.005em !important;
+}
